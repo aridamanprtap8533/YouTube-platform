@@ -8,7 +8,15 @@ dotenv.config({
 })
 
 
-connectDB();  // Call the connectDB function to establish a connection to the MongoDB database
+connectDB() // Call the connectDB function to establish a connection to the MongoDB database
+.then(() => {
+  app.listen(process.env.PORT || 8000, () => {
+    console.log(`Server is running at port : $ {process.env.PORT}`);
+  });
+})
+.catch((err) => {
+  console.log("MONGODB connection error:", err);
+})
 
 
 
